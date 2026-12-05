@@ -7,7 +7,9 @@ the patient machine on the counter, after six years of keeping
 the rice warm while its owner burns toast three feet away,
 finally delivers its verdict.
 
-Deterministic, no network, no dependencies.
+Deterministic, no network, no dependencies. The line is written
+exactly as stored: no trailing newline is added, so the entry file
+contains the single line and nothing else.
 """
 
 import os
@@ -32,6 +34,7 @@ def main() -> None:
     path = os.path.join(directory, OUTPUT_FILENAME)
     with open(path, "w", encoding="utf-8", newline="") as handle:
         handle.write(ENTRY)
+    print(f"wrote {path} ({len(ENTRY)} characters)")
 
 
 if __name__ == "__main__":
